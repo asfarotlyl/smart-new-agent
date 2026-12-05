@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart New Agent | أتمتة الرد الذكي لفيسبوك وإنستغرام</title>
+  <style>
+    :root {
+      --bg: #06080f;
+      --card: #0d1220;
+      --card-2: #12192c;
+      --border: rgba(0, 240, 255, 0.24);
+      --cyan: #00f0ff;
+      --purple: #9b5cff;
+      --green: #19d38c;
+      --text: #f4f7ff;
+      --muted: #9eaac6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(155, 92, 255, 0.18), transparent 42%),
+        radial-gradient(circle at 12% 12%, rgba(0, 240, 255, 0.15), transparent 42%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      padding: 28px 16px 64px;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(0, 240, 255, 0.1);
+      border: 1px solid var(--border);
+      color: var(--cyan);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+    }
+    h1 {
+      font-size: clamp(1.85rem, 4.2vw, 2.9rem);
+      line-height: 1.25;
+      margin-bottom: 14px;
+      font-weight: 800;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--cyan), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 780px;
+      margin-bottom: 26px;
+    }
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+      margin-bottom: 32px;
+    }
+    .offer-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.08), rgba(155, 92, 255, 0.12));
+      border: 1px solid rgba(155, 92, 255, 0.35);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .offer-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffd166;
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+    .price {
+      font-size: 1.9rem;
+      font-weight: 900;
+      color: var(--cyan);
+      line-height: 1.2;
+    }
+    .price small {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 500;
+      margin-top: 4px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.96; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--cyan), var(--purple));
+      color: #050811;
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.28);
+    }
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+    .section-title {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      font-weight: 800;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .card h3 {
+      color: var(--cyan);
+      font-size: 1.12rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .checklist {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .checklist li {
+      background: var(--card-2);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+    .checklist li::before {
+      content: "✓ ";
+      color: var(--green);
+      font-weight: 800;
+      margin-left: 6px;
+    }
+    .cta-box {
+      text-align: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 20px;
+    }
+    .cta-box h2 { font-size: 1.6rem; margin-bottom: 10px; }
+    .cta-box p { color: var(--muted); margin-bottom: 20px; }
+    .copy-note {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--green);
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top-bar">
+      <span class="badge"><span class="dot"></span> Smart New Agent • جاهز للتشغيل</span>
+      <span style="color: var(--muted); font-size: 0.9rem;">أتمتة ردود فيسبوك وإنستغرام</span>
+    </div>
+
+    <h1>لا تفوّت أي عميل يسأل عن السعر أو التفاصيل — <span>رد فوري ذكي 24/7</span></h1>
+    <p class="lead">
+      نساعد أصحاب المتاجر والخدمات والأنشطة التجارية على تحويل التعليقات والرسائل في فيسبوك وإنستغرام إلى محادثات منظمة وطلبات شراء تلقائية، حتى وأنت مشغول أو خارج أوقات العمل.
+    </p>
+
+    <div class="hero-card">
+      <div class="offer-box">
+        <div>
+          <span class="offer-tag">عرض الإطلاق لفترة محدودة</span>
+          <div class="price">1,000 جنيه مصري <small>إعداد كامل وتجهيز سيناريوهات الرد التلقائي</small></div>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="#contact">احجز باقتك الآن</a>
+          <a class="btn btn-secondary" href="#features">تعرف على المزايا</a>
+        </div>
+      </div>
+
+      <ul class="checklist">
+        <li>الرد التلقائي على التعليقات وإرسال رسالة خاصة</li>
+        <li>إجابات فورية بالكلمات المفتاحية للأسعار والعروض</li>
+        <li>توجيه العملاء بوضوح نحو واتساب أو إتمام الطلب</li>
+        <li>مناسب لنشاطك في مرسى مطروح وجميع المحافظات</li>
+      </ul>
+    </div>
+
+    <h2 id="features" class="section-title">كيف يخدمك Smart New Agent؟</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>سرعة استجابة تحسم البيع</h3>
+        <p>العميل يفضل النشاط الذي يرد أولاً؛ النظام يرد في ثوانٍ بمعلومات واضحة ودقيقة بدل تأخر الرد اليدوي.</p>
+      </div>
+      <div class="card">
+        <h3>تحويل التعليقات إلى رسائل</h3>
+        <p>عندما يعلق العميل بكلمة محددة مثل "السعر" أو "التفاصيل"، يصله رد منظم يفتح باب التواصل المباشر.</p>
+      </div>
+      <div class="card">
+        <h3>تخصيص حسب طبيعة نشاطك</h3>
+        <p>صياغة رسائل ترحيب وأسئلة شائعة تناسب منتجاتك أو خدماتك بلهجة واضحة ومقنعة لعملائك.</p>
+      </div>
+    </div>
+
+    <div id="contact" class="cta-box">
+      <h2>ابدأ تشغيل الرد الذكي لصفحتك اليوم</h2>
+      <p>تواصل معنا عبر واتساب لتأكيد حجز الباقة والبدء في تجهيز صفحتك.</p>
+
+      <!-- استبدل الرقم 201000000000 برقم واتساب الخاص بك (مثال: 201012345678) -->
+      <div class="actions" style="justify-content: center;">
+        <a id="wa-link" class="btn btn-primary" href="https://wa.me/201000000000?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%AD%D8%AC%D8%B2%20%D8%A8%D8%A7%D9%82%D8%A9%20Smart%20New%20Agent" target="_blank" rel="noopener">
+          تواصل عبر واتساب الآن
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="copyPhone()">نسخ رقم التواصل</button>
+      </div>
+      <div id="copy-feedback" class="copy-note"></div>
+    </div>
+  </div>
+
+  <script>
+    // غيّر الرقم هنا أيضاً ليطابق رقم الواتساب الخاص بك
+    const WHATSAPP_NUMBER = "201000000000";
+
+    function copyPhone() {
+      const note = document.getElementById("copy-feedback");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText("+" + WHATSAPP_NUMBER).then(() => {
+          note.textContent = "تم نسخ الرقم: +" + WHATSAPP_NUMBER;
+        }).catch(() => {
+          note.textContent = "الرقم: +" + WHATSAPP_NUMBER;
+        });
+      } else {
+        note.textContent = "الرقم: +" + WHATSAPP_NUMBER;
+      }
+    }
+  </script>
+</body>
+</html>
